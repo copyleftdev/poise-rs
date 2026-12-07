@@ -29,7 +29,7 @@ jobs:
       # run Node scripts. Without this step they ran on whatever Node the runner
       # image happened to ship, which is a toolchain nobody chose and one image
       # update away from failing the publish for a reason nobody changed.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
@@ -38,7 +38,7 @@ jobs:
       - name: Install declared compiler floor
         run: rustup toolchain install 1.85.0 --profile minimal
 
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: Ordinary workspace suite
         id: ordinary
